@@ -23,6 +23,10 @@ const e=React.createElement,useState=React.useState;
 // ─── Practice questions — 1 per topic ────────────────────────────────────────
 // Slope-Intercept: multi-step graph question
 // All others: single real-world question
+// Rendered fraction helper. The Grade 8 page defines this; the Grade 7 page
+// this file was built from does not, so it is carried over here.
+function FRAC(n,d){return'<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font-size:.85em;line-height:1.2"><span style="border-bottom:2px solid currentColor;padding-bottom:2px;white-space:nowrap">'+n+'</span><span style="padding-top:2px;white-space:nowrap">'+d+'</span></span>';}
+
 var QS={
   "Triangle":{
     q:"A triangle has a base of 3 cm and a perpendicular height of 4 cm.  What is its area?",
@@ -816,7 +820,10 @@ function ConvPractice(props){
 
 // ─── App ──────────────────────────────────────────────────────────────────────
 function App(){
-  var _s=useState("linear"),active=_s[0],setActive=_s[1];
+  // Open on the first section in the data. Hardcoding an id here breaks the
+  // page outright if the sections change -- an unknown id makes `current`
+  // undefined and the first property read throws.
+  var _s=useState(sections[0].id),active=_s[0],setActive=_s[1];
   var current=sections.find(function(s){return s.id===active;});
 
   return e("div",{style:{minHeight:"100vh",background:"#f8fafc",color:"#1e293b",fontFamily:"'DM Sans'",padding:"0 0 40px 0"}},
